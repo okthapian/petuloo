@@ -3,38 +3,10 @@
 @section('title', 'Produk')
 
 @section('content')
-    <div class="page-heading">
-        <div><p class="eyebrow">KELOLA MENU</p><h1>Daftar produk<span>.</span></h1><p class="muted">Semua menu makanan dan minuman di satu tempat.</p></div>
-        <a class="primary-button" href="{{ route('products.create') }}">+ Tambah produk</a>
-    </div>
-    <form class="filter-bar" method="GET" action="{{ route('products.index') }}">
-        <label class="sr-only" for="search">Cari produk</label>
-        <input id="search" name="q" placeholder="Cari nama menu..." value="{{ request('q') }}">
-        <label class="sr-only" for="category">Kategori</label>
-        <select id="category" name="category"><option value="">Semua kategori</option>@foreach ($categories as $category)<option value="{{ $category->id }}" @selected(request('category') == $category->id)>{{ $category->name }}</option>@endforeach</select>
-        <label class="sr-only" for="status">Status</label>
-        <select id="status" name="status"><option value="">Semua status</option><option value="active" @selected(request('status') === 'active')>Tayang</option><option value="draft" @selected(request('status') === 'draft')>Draf</option></select>
-        <button class="secondary-button" type="submit">Terapkan</button>
-        <a href="{{ route('products.index') }}">Reset</a>
-    </form>
-    <div class="table-wrap">
-        <table>
-            <thead><tr><th>Produk</th><th>Kategori</th><th>Harga</th><th>Status</th><th>Urutan</th><th>Aksi</th></tr></thead>
-            <tbody>
-            @forelse ($products as $product)
-                <tr>
-                    <td><div class="product-cell">@if ($product->image_path)<img src="{{ asset('storage/'.$product->image_path) }}" alt="">@else<span class="image-placeholder">✳</span>@endif<div><strong>{{ $product->name }}</strong><small>/menu/{{ $product->slug }}</small></div></div></td>
-                    <td>{{ $product->category->name }}</td>
-                    <td>Rp {{ number_format($product->price, 0, ',', '.') }}</td>
-                    <td><span class="badge {{ $product->is_active ? 'badge-active' : '' }}">{{ $product->is_active ? 'Tayang' : 'Draf' }}</span>@unless ($product->is_available)<small class="sold-out">Habis</small>@endunless</td>
-                    <td>{{ $product->sort_order }}</td>
-                    <td><div class="row-actions"><a href="{{ route('products.edit', $product) }}">Edit</a><form method="POST" action="{{ route('products.destroy', $product) }}" onsubmit="return confirm('Hapus produk ini secara permanen?')">@csrf @method('DELETE')<button type="submit">Hapus</button></form></div></td>
-                </tr>
-            @empty
-                <tr><td colspan="6" class="empty-state">Belum ada produk yang cocok. <a href="{{ route('products.create') }}">Tambah produk pertama →</a></td></tr>
-            @endforelse
-            </tbody>
-        </table>
-    </div>
-    <div class="pagination">{{ $products->links() }}</div>
+    <div class="page-heading"><div><p class="eyebrow">KATALOG / PRODUK</p><h1>Produk<span>.</span></h1><p class="muted">Kelola semua makanan dan minuman yang ada di menu Petuloo.</p></div><a class="primary-button" href="{{ route('products.create') }}"><span>＋</span> Tambah produk</a></div>
+    <section class="panel list-panel"><div class="panel-heading"><div><h2>Daftar produk</h2><p class="muted">{{ $products->total() }} produk ditemukan</p></div><span class="panel-count">{{ $products->total() }} total</span></div>
+        <form class="filter-bar" method="GET" action="{{ route('products.index') }}"><label class="search-field" for="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="sr-only">Cari produk</span><input id="search" name="q" placeholder="Cari nama produk..." value="{{ request('q') }}"></label><label class="sr-only" for="category">Kategori</label><select id="category" name="category"><option value="">Semua kategori</option>@foreach ($categories as $category)<option value="{{ $category->id }}" @selected(request('category') == $category->id)>{{ $category->name }}</option>@endforeach</select><label class="sr-only" for="status">Status</label><select id="status" name="status"><option value="">Semua status</option><option value="active" @selected(request('status') === 'active')>Tayang</option><option value="draft" @selected(request('status') === 'draft')>Draf</option></select><button class="secondary-button" type="submit">Filter</button><a class="reset-link" href="{{ route('products.index') }}">Reset</a></form>
+        <div class="table-wrap"><table><thead><tr><th>PRODUK</th><th>KATEGORI</th><th>HARGA</th><th>STATUS</th><th>URUTAN</th><th>AKSI</th></tr></thead><tbody>@forelse ($products as $product)<tr><td><div class="product-cell">@if ($product->image_path)<img src="{{ asset('storage/'.$product->image_path) }}" alt="">@else<span class="image-placeholder">✳</span>@endif<div><strong>{{ $product->name }}</strong><small>/menu/{{ $product->slug }}</small></div></div></td><td>{{ $product->category->name }}</td><td class="price-cell">Rp {{ number_format($product->price, 0, ',', '.') }}</td><td><span class="badge {{ $product->is_active ? 'badge-active' : '' }}">{{ $product->is_active ? 'Tayang' : 'Draf' }}</span>@unless ($product->is_available)<small class="sold-out">Sedang habis</small>@endunless</td><td>{{ $product->sort_order }}</td><td><div class="row-actions"><a href="{{ route('products.edit', $product) }}">Edit</a><form method="POST" action="{{ route('products.destroy', $product) }}" onsubmit="return confirm('Hapus produk ini secara permanen?')">@csrf @method('DELETE')<button type="submit">Hapus</button></form></div></td></tr>@empty<tr><td colspan="6" class="empty-state">Belum ada produk yang cocok. <a href="{{ route('products.create') }}">Tambah produk pertama →</a></td></tr>@endforelse</tbody></table></div>
+        @if ($products->hasPages())<nav class="pagination" aria-label="Halaman produk">@if ($products->previousPageUrl())<a href="{{ $products->previousPageUrl() }}">← Sebelumnya</a>@endif<span>Halaman {{ $products->currentPage() }} dari {{ $products->lastPage() }}</span>@if ($products->nextPageUrl())<a href="{{ $products->nextPageUrl() }}">Berikutnya →</a>@endif</nav>@endif
+    </section>
 @endsection
