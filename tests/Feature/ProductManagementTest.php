@@ -130,4 +130,21 @@ class ProductManagementTest extends TestCase
         ])->assertSessionHasErrors(['category_id', 'name', 'description', 'price', 'sort_order']);
         $this->assertDatabaseCount('products', 0);
     }
+
+    public function test_invalid_image_is_rejected_without_creating_a_product(): void
+    {
+        $this->actingAs(User::factory()->create(['is_admin' => true]));
+        $category = Category::create(['name' => 'Minuman', 'slug' => 'minuman']);
+
+        $this->post('/admin-internal/product', [
+            'category_id' => $category->id,
+            'name' => 'Teh',
+            'description' => 'Teh hangat',
+            'price' => 9000,
+            'sort_order' => 0,
+            'image' => UploadedFile::fake()->create('dokumen.txt', 1, 'text/plain'),
+        ])->assertSessionHasErrors('image');
+
+        $this->assertDatabaseCount('products', 0);
+    }
 }

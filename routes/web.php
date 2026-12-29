@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MenuController;
+use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 
@@ -23,5 +24,6 @@ Route::prefix('admin-internal')->group(function () {
         Route::get('/product/categories', [CategoryController::class, 'index'])->name('categories.index');
         Route::post('/product/categories', [CategoryController::class, 'store'])->name('categories.store');
         Route::resource('product', ProductController::class)->except('show')->names('products');
+        Route::resource('pembelian', OrderController::class)->only(['index', 'create', 'store', 'show'])->parameters(['pembelian' => 'order'])->names('orders');
     });
 });

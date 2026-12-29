@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\File;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class ProductController extends Controller
@@ -50,7 +51,7 @@ class ProductController extends Controller
         $data['slug'] = $slug;
 
         if ($request->hasFile('image')) {
-            $data['image_path'] = $request->file('image')->store('products', 'public');
+            $data['image_path'] = $this->storeImage($request);
         }
 
         Product::create($data);
@@ -72,7 +73,7 @@ class ProductController extends Controller
         $oldImage = $product->image_path;
 
         if ($request->hasFile('image')) {
-            $data['image_path'] = $request->file('image')->store('products', 'public');
+            $data['image_path'] = $this->storeImage($request);
         }
 
         $product->update($data);
@@ -115,5 +116,26 @@ class ProductController extends Controller
             'is_available' => $request->boolean('is_available'),
             'is_featured' => $request->boolean('is_featured'),
         ];
+    }
+
+    private function storeImage(Request $request): string
+    {
+        $image = $request->file('image');
+
+        if (! $image->getRealPath() || ! is_readable($image->getRealPath())) {
+            throw ValidationException::withMessages([
+                'image' => 'File gambar sementara tidak dapat dibaca. Periksa folder temporary PHP lalu unggah ulang.',
+            ]);
+        }
+
+        $path = $image->store('products', 'public');
+
+        if (! $path) {
+            throw ValidationException::withMessages([
+                'image' => 'Gambar gagal disimpan. Periksa izin folder storage lalu unggah ulang.',
+            ]);
+        }
+
+        return $path;
     }
 }
