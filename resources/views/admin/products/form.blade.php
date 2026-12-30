@@ -14,7 +14,18 @@
         $check = 'mt-[22px] flex cursor-pointer items-start gap-2.5 text-[11px] font-bold';
     @endphp
     <div class="mb-[30px] flex items-end justify-between gap-[25px] max-[560px]:flex-col max-[560px]:items-start"><div><a class="mb-[18px] inline-block text-[11px] font-bold text-[#578366]" href="{{ route('products.index') }}">← Kembali ke daftar produk</a><p class="text-[10px] font-bold tracking-[.16em] text-[#9baba3]">KATALOG / {{ $product->exists ? 'EDIT PRODUK' : 'PRODUK BARU' }}</p><h1 class="mt-[9px] mb-2 font-display text-[clamp(34px,4vw,47px)] leading-[1.1] font-bold tracking-[-.065em]">{{ $product->exists ? 'Edit produk' : 'Tambah produk' }}<span class="text-[#e67685]">.</span></h1><p class="{{ $muted }} text-[#7b8981]">{{ $product->exists ? 'Perbarui detail menu. URL produk tetap sama meski namanya berubah.' : 'Lengkapi detail menu sebelum ditampilkan di website.' }}</p></div>@if ($product->exists && $product->is_active)<a class="inline-flex min-h-[42px] items-center justify-center gap-3 whitespace-nowrap rounded-[7px] border border-[#dce5df] bg-white px-[17px] py-[11px] text-[11px] font-bold text-[#2d4938] hover:bg-[#f1f7f1]" href="{{ route('menu.show', ['product' => $product->slug]) }}" target="_blank" rel="noopener">Lihat halaman ↗</a>@endif</div>
-    @if ($errors->any()) <div class="mb-[25px] flex items-center gap-2.5 rounded-lg border border-[#f2bdc5] bg-[#fff0f1] px-[17px] py-[13px] text-xs font-semibold text-[#a03c4c]" role="alert">Beberapa kolom perlu diperbaiki sebelum produk bisa disimpan.</div> @endif
+    @if ($errors->any())
+        <div class="mb-[25px] rounded-lg border border-[#f2bdc5] bg-[#fff0f1] px-[17px] py-[13px] text-xs text-[#a03c4c]" role="alert">
+            <p class="font-semibold">Produk belum bisa disimpan. Perbaiki kolom berikut:</p>
+            <ul class="mt-2 list-disc space-y-1 pl-5">
+                @foreach (['name' => 'Nama menu', 'category_id' => 'Kategori', 'description' => 'Deskripsi', 'price' => 'Harga', 'sort_order' => 'Urutan tampil', 'image' => 'Foto produk'] as $fieldName => $fieldLabel)
+                    @foreach ($errors->get($fieldName) as $message)
+                        <li><a class="underline underline-offset-2 hover:text-[#792b39]" href="#{{ $fieldName }}">{{ $fieldLabel }}: {{ $message }}</a></li>
+                    @endforeach
+                @endforeach
+            </ul>
+        </div>
+    @endif
     <form class="grid grid-cols-[minmax(0,1.5fr)_minmax(280px,.86fr)] items-start gap-[18px] max-[820px]:grid-cols-1" method="POST" enctype="multipart/form-data" action="{{ $product->exists ? route('products.update', $product) : route('products.store') }}">
         @csrf
         @if ($product->exists) @method('PUT') @endif

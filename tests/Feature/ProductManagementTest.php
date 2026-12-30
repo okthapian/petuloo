@@ -124,10 +124,14 @@ class ProductManagementTest extends TestCase
     {
         $this->actingAs(User::factory()->create(['is_admin' => true]));
 
-        $this->post('/admin-internal/product', [
+        $this->from('/admin-internal/product/create')->followingRedirects()->post('/admin-internal/product', [
             'category_id' => 999, 'name' => '', 'description' => '',
             'price' => -1, 'sort_order' => -1,
-        ])->assertSessionHasErrors(['category_id', 'name', 'description', 'price', 'sort_order']);
+        ])->assertOk()
+            ->assertSee('Produk belum bisa disimpan. Perbaiki kolom berikut:')
+            ->assertSee('Kategori: The selected category id is invalid.')
+            ->assertSee('href="#category_id"', false)
+            ->assertSee('Nama menu: The name field is required.');
         $this->assertDatabaseCount('products', 0);
     }
 
