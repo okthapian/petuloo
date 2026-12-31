@@ -122,15 +122,23 @@ class ProductController extends Controller
     {
         $image = $request->file('image');
 
-        if (! $image->getRealPath() || ! is_readable($image->getRealPath())) {
+        $stream = @fopen($image->getPathname(), 'rb');
+
+        if ($stream === false) {
             throw ValidationException::withMessages([
                 'image' => 'File gambar sementara tidak dapat dibaca. Periksa folder temporary PHP lalu unggah ulang.',
             ]);
         }
 
-        $path = $image->store('products', 'public');
+        $path = 'products/'.$image->hashName();
 
-        if (! $path) {
+        try {
+            $stored = Storage::disk('public')->put($path, $stream);
+        } finally {
+            fclose($stream);
+        }
+
+        if (! $stored) {
             throw ValidationException::withMessages([
                 'image' => 'Gambar gagal disimpan. Periksa izin folder storage lalu unggah ulang.',
             ]);

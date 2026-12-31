@@ -120,6 +120,32 @@ class ProductManagementTest extends TestCase
         $this->assertDatabaseMissing('products', ['id' => $product->id]);
     }
 
+    public function test_image_can_be_saved_when_temporary_path_is_readable_but_cannot_be_resolved(): void
+    {
+        Storage::fake('public');
+        $this->actingAs(User::factory()->create(['is_admin' => true]));
+        $category = Category::create(['name' => 'Minuman', 'slug' => 'minuman']);
+        $image = UploadedFile::fake()->image('teh.jpg');
+        $upload = new class($image->getPathname(), 'teh.jpg', 'image/jpeg', UPLOAD_ERR_OK, true) extends UploadedFile
+        {
+            public function getRealPath(): string|false
+            {
+                return false;
+            }
+        };
+
+        $this->post('/admin-internal/product', [
+            'category_id' => $category->id,
+            'name' => 'Teh',
+            'description' => 'Teh hangat',
+            'price' => 9000,
+            'sort_order' => 0,
+            'image' => $upload,
+        ])->assertRedirect('/admin-internal/product')->assertSessionHasNoErrors();
+
+        Storage::disk('public')->assertExists(Product::firstOrFail()->image_path);
+    }
+
     public function test_invalid_product_data_is_rejected(): void
     {
         $this->actingAs(User::factory()->create(['is_admin' => true]));
