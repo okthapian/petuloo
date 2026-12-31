@@ -1,0 +1,54 @@
+@theme {
+    --font-sans: 'DM Sans', sans-serif;
+    --font-display: 'Space Grotesk', sans-serif;
+
+    /* Shared palette: c0 neutral, c1 blue, c2 yellow, c3 rose, c4 green, c5 cream. */
+    --color-c0-50: #fafafa;
+    --color-c0-100: #f4f4f5;
+    --color-c0-200: #e4e4e7;
+    --color-c0-300: #d4d4d8;
+    --color-c0-400: #a1a1aa;
+    --color-c0-500: #71717a;
+    --color-c0-600: #52525b;
+    --color-c0-700: #3f3f46;
+    --color-c0-800: #27272a;
+    --color-c0-900: #18181b;
+    --color-c0-950: #09090b;
+
+    --color-c1-50: #eff6ff;
+    --color-c1-100: #dbeafe;
+    --color-c1-200: #bfdbfe;
+    --color-c1-500: #3b82f6;
+    --color-c1-700: #1d4ed8;
+
+    --color-c2-50: #fffbeb;
+    --color-c2-100: #fef3c7;
+    --color-c2-200: #eec767;
+    --color-c2-700: #a16207;
+
+    --color-c3-50: #fff8ee;
+    --color-c3-100: #f8efe6;
+    --color-c3-200: #f8e7e8;
+    --color-c3-300: #edc7c1;
+    --color-c3-400: #e9b4ba;
+    --color-c3-500: #e86676;
+    --color-c3-600: #d95468;
+    --color-c3-700: #b94d5e;
+
+    --color-c4-50: #f0fdf4;
+    --color-c4-100: #e7eaa9;
+    --color-c4-200: #bbf7d0;
+    --color-c4-500: #4e996b;
+    --color-c4-600: #6d766b;
+    --color-c4-700: #15803d;
+    --color-c4-800: #3b4834;
+    --color-c4-900: #212820;
+    --color-c4-950: #1d211b;
+
+    --color-c5-50: #fff9ef;
+    --color-c5-100: #f8f5ef;
+    --color-c5-200: #f7f4ed;
+    --color-c5-300: #f0e9dc;
+    --color-c5-400: #e9d7ca;
+    --color-c5-500: #e7d9bf;
+}
