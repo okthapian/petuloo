@@ -3,6 +3,10 @@
 @section('title', 'Dashboard')
 
 @section('content')
+    @if (auth()->user()->role === 'karyawan')
+        <div class="mb-8"><p class="text-[11px] font-semibold text-c0-500">Workspace kasir</p><h1 class="mt-2 font-display text-[clamp(34px,4vw,47px)] font-bold tracking-[-.065em]">Selamat datang, {{ auth()->user()->name }}<span class="text-c3-500">.</span></h1><p class="mt-2 text-xs text-c0-500">Catat pembelian dan lengkapi data pelanggan setiap transaksi.</p></div>
+        <div class="grid gap-4 sm:grid-cols-2"><a href="{{ route('orders.create') }}" class="rounded-xl border border-c0-200 bg-white p-6 text-lg font-bold hover:border-c4-500">+ Buat pembelian baru</a><a href="{{ route('customers.index') }}" class="rounded-xl border border-c0-200 bg-white p-6 text-lg font-bold hover:border-c4-500">Lihat pelanggan ↗</a></div>
+    @else
     @php
         $stat = 'flex min-h-[146px] flex-col rounded-xl border border-c0-200 bg-white p-[18px] shadow-sm transition-[border-color,box-shadow] hover:border-c0-400 hover:shadow-md max-[560px]:min-h-[130px] max-[560px]:p-3.5';
         $statLabel = 'flex items-center justify-between gap-2 text-xs font-semibold text-c0-600 [&_svg]:size-[17px] [&_svg]:text-c0-500';
@@ -31,4 +35,5 @@
         </tbody></table></div></section>
         <section class="{{ $panel }}"><div class="{{ $panelHeader }}"><div><h2 class="text-[15px] font-bold text-c0-900">Akses cepat</h2><p class="mt-1 text-xs text-c0-500">Kelola aktivitas harian</p></div></div><div class="px-3.5 pt-1.5 pb-3.5 [&_a]:flex [&_a]:items-center [&_a]:justify-between [&_a]:border-b [&_a]:border-c0-100 [&_a]:px-2 [&_a]:py-3 [&_a]:text-xs [&_a]:font-semibold [&_a:hover]:text-c0-500 [&_a:last-child]:border-0"><a href="{{ route('orders.create') }}">Buat pembelian baru <span aria-hidden="true">↗</span></a><a href="{{ route('orders.index') }}">Riwayat pembelian <span aria-hidden="true">↗</span></a><a href="{{ route('products.create') }}">Tambah produk <span aria-hidden="true">↗</span></a><a href="{{ route('categories.index') }}">Kelola kategori <span aria-hidden="true">↗</span></a><a href="{{ route('home') }}" target="_blank" rel="noopener">Lihat website <span aria-hidden="true">↗</span></a></div></section>
     </div>
+    @endif
 @endsection
