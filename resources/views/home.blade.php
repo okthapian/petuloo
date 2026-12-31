@@ -3,102 +3,116 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Petuloo. Kopi enak untuk setiap momen, dari biji pilihan hingga seduhan favoritmu di rumah.">
-    <title>Petuloo — Kopi enak, hari lebih baik.</title>
+    <meta name="description" content="Petuloo, tempat menemukan makanan dan minuman enak untuk bikin harimu lebih seru.">
+    <title>Petuloo | Makan enak, mood naik!</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body>
-    <div class="min-h-[34px] bg-c4-900 px-5 py-[9px] text-center text-[10px] font-bold tracking-[.13em] text-white max-[760px]:text-[9px] max-[760px]:leading-[1.4] max-[390px]:text-[8px]">KOPI PILIHAN UNTUK HARI-HARI YANG LEBIH SERU <span class="mx-3 text-c3-300 max-[760px]:hidden" aria-hidden="true">✳</span> KENALAN DENGAN PETULOO <a class="whitespace-nowrap underline underline-offset-[3px] focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-c3-500 max-[760px]:ml-[6px]" href="#cerita">LIHAT CERITA KAMI <span aria-hidden="true">↗</span></a></div>
+<body class="bg-amber-50 text-stone-900">
+    <div class="bg-orange-600 px-4 py-2 text-center text-xs font-bold tracking-wider text-white sm:text-sm">LAGI LAPAR? ADA YANG ENAK DI PETULOO! <span aria-hidden="true">✳</span></div>
 
-    <header class="relative z-10 bg-c5-200">
-        <nav class="mx-auto grid min-h-[82px] max-w-[1600px] grid-cols-[1fr_auto_1fr] items-center gap-5 px-[4.5%] max-[1100px]:px-[3%] max-[760px]:h-[70px] max-[760px]:min-h-[70px] max-[760px]:grid-cols-[1fr_auto] max-[760px]:px-5" aria-label="Navigasi utama">
-            <div class="flex items-center gap-[clamp(15px,2.2vw,36px)] whitespace-nowrap text-xs font-bold max-[1100px]:gap-[13px] max-[1100px]:text-[11px] max-[760px]:hidden">
-                <a class="hover:text-c3-600" href="{{ route('menu.index') }}">Menu Kami</a>
-                <a class="hover:text-c3-600" href="#pilihan">Favorit</a>
-                <a class="hover:text-c3-600" href="#cerita">Cerita Kami</a>
+    <header class="relative z-20 bg-amber-50">
+        <nav class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-5 lg:px-10" aria-label="Navigasi utama">
+            <a href="{{ route('home') }}" class="font-display text-4xl font-bold leading-none tracking-tighter text-stone-900 sm:text-5xl" aria-label="Petuloo, kembali ke beranda">petuloo<span class="text-orange-600">.</span></a>
+            <div class="hidden items-center gap-8 text-sm font-bold lg:flex">
+                <a class="transition-colors hover:text-orange-600" href="{{ route('menu.index') }}">Semua Menu</a>
+                <a class="transition-colors hover:text-orange-600" href="#kategori">Kategori</a>
+                <a class="transition-colors hover:text-orange-600" href="#favorit">Favorit</a>
+                <a class="transition-colors hover:text-orange-600" href="#tentang">Tentang Kami</a>
             </div>
-            <a href="/" class="font-display text-5xl leading-none font-bold tracking-[-.105em] max-[1100px]:text-[39px] max-[760px]:col-start-1 max-[760px]:row-start-1 max-[760px]:text-[40px]" aria-label="Petuloo, kembali ke beranda">petuloo<span class="text-c3-500">.</span></a>
-            <div class="flex items-center justify-end gap-[clamp(15px,2.2vw,36px)] whitespace-nowrap text-xs font-bold max-[1100px]:gap-[13px] max-[1100px]:text-[11px] max-[760px]:hidden">
-                <a class="hover:text-c3-600" href="#cara-kami">Cara Kami</a>
-                <a class="hover:text-c3-600" href="#newsletter">Kontak</a>
-                <a href="{{ route('menu.index') }}" class="border border-c4-950 px-[15px] py-3 transition-colors hover:bg-c4-950 hover:text-white">Jelajahi Menu <span class="ml-3" aria-hidden="true">↗</span></a>
-            </div>
-            <details class="relative hidden max-[760px]:col-start-2 max-[760px]:row-start-1 max-[760px]:block">
-                <summary class="flex h-[42px] w-[42px] cursor-pointer list-none flex-col justify-center gap-[7px] focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-c3-500 [&::-webkit-details-marker]:hidden" aria-label="Buka menu"><span class="block h-[2px] w-[27px] bg-c4-900"></span><span class="block h-[2px] w-[27px] bg-c4-900"></span></summary>
-                <div class="absolute top-14 -right-5 flex w-[min(320px,100vw)] flex-col bg-c5-200 p-[22px] shadow-[0_15px_25px] shadow-c0-950/15 [&_a]:border-b [&_a]:border-c5-400 [&_a]:px-[5px] [&_a]:py-[13px] [&_a]:text-[15px] [&_a]:font-bold">
-                    <a href="{{ route('menu.index') }}">Menu Kami</a>
-                    <a href="#pilihan">Favorit</a>
-                    <a href="#cerita">Cerita Kami</a>
-                    <a href="#cara-kami">Cara Kami</a>
-                    <a href="#newsletter">Kontak</a>
+            <a href="{{ route('menu.index') }}" class="hidden items-center gap-3 rounded-full bg-stone-900 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-orange-600 sm:inline-flex">Jelajahi Menu <span aria-hidden="true">↗</span></a>
+            <details class="relative sm:hidden">
+                <summary class="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-full border-2 border-stone-900 text-xl font-bold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-600 [&::-webkit-details-marker]:hidden" aria-label="Buka navigasi">☰</summary>
+                <div class="absolute top-14 right-0 flex w-48 flex-col gap-1 rounded-2xl border-2 border-stone-900 bg-amber-50 p-3 text-sm font-bold shadow-lg [&_a]:rounded-lg [&_a]:px-3 [&_a]:py-2 [&_a:hover]:bg-amber-200">
+                    <a href="{{ route('menu.index') }}">Semua Menu</a>
+                    <a href="#kategori">Kategori</a>
+                    <a href="#favorit">Favorit</a>
+                    <a href="#tentang">Tentang Kami</a>
                 </div>
             </details>
         </nav>
     </header>
 
     <main>
-        <section class="grid min-h-[min(690px,51vw)] grid-cols-[49%_51%] overflow-hidden bg-c3-400 max-[760px]:grid-cols-1" aria-labelledby="hero-title">
-            <div class="flex flex-col items-start pt-[clamp(60px,8vw,128px)] pr-[7%] pb-10 pl-[9.2%] max-[1100px]:pl-[7%] max-[760px]:min-h-[470px] max-[760px]:px-6 max-[760px]:pt-[62px] max-[760px]:pb-7">
-                <div class="flex items-center gap-3 text-[11px] font-bold tracking-[.18em]"><span class="inline-block h-px w-7 bg-current"></span> YOUR DAILY COFFEE FIX</div>
-                <h1 id="hero-title" class="font-display mt-10 mb-[22px] text-[clamp(64px,7.2vw,125px)] leading-[.93] font-bold tracking-[-.065em] whitespace-nowrap max-[1100px]:text-[clamp(58px,7vw,85px)] max-[760px]:mt-8 max-[760px]:mb-5 max-[760px]:text-[clamp(63px,12vw,94px)] max-[390px]:text-[60px]">Good coffee.<br><em class="not-italic text-c3-50">Good days.</em></h1>
-                <p class="max-w-[390px] text-[clamp(15px,1.3vw,18px)] leading-[1.65] max-[760px]:text-[15px]">Kopi spesial untuk rutinitas yang nggak biasa. Diracik dengan hati, dinikmati dengan cara kamu sendiri.</p>
-                <a class="mt-[33px] inline-flex items-center justify-between gap-11 bg-c4-950 px-[21px] py-[17px] text-[13px] font-bold text-white transition-[transform,background,color] duration-200 hover:-translate-y-[3px] hover:bg-c4-800" href="{{ route('menu.index') }}">Temukan menumu <span aria-hidden="true">↗</span></a>
-                <div class="mt-auto flex items-center gap-[10px] pt-[38px] text-xs font-semibold max-[760px]:pt-[30px]"><span class="text-[25px] text-c3-50" aria-hidden="true">✳</span> A little joy in every cup.</div>
+        <section class="relative overflow-hidden bg-amber-300" aria-labelledby="hero-title">
+            <div class="mx-auto grid max-w-7xl items-center gap-8 px-5 pt-16 pb-20 lg:min-h-[650px] lg:grid-cols-2 lg:gap-0 lg:px-10 lg:py-20">
+                <div class="relative z-10">
+                    <span class="inline-flex -rotate-2 items-center gap-2 rounded-full bg-white px-5 py-2 text-xs font-extrabold tracking-wider text-orange-700 shadow-sm sm:text-sm"><span aria-hidden="true">✳</span> GOOD FOOD, GOOD MOOD</span>
+                    <h1 id="hero-title" class="font-display mt-8 max-w-2xl text-6xl leading-[0.98] font-bold tracking-tighter sm:text-7xl lg:text-8xl">Makan enak,<br><span class="text-orange-600">mood naik!</span></h1>
+                    <p class="mt-7 max-w-md text-base leading-relaxed sm:text-lg">Pilih rasa favoritmu, nikmati setiap suapnya. Di Petuloo, momen makan selalu jadi momen yang seru.</p>
+                    <div class="mt-9 flex flex-wrap items-center gap-5">
+                        <a href="{{ route('menu.index') }}" class="inline-flex items-center gap-8 rounded-full bg-stone-900 px-7 py-4 text-sm font-bold text-white shadow-lg transition-transform hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-900">Lihat Semua Menu <span class="text-lg" aria-hidden="true">↗</span></a>
+                        <a href="#favorit" class="border-b-2 border-stone-900 pb-1 text-sm font-bold transition-colors hover:text-orange-700">Intip yang favorit ↓</a>
+                    </div>
+                    <div class="mt-12 flex items-center gap-3 text-sm font-semibold"><span class="flex h-10 w-10 items-center justify-center rounded-full bg-orange-600 text-xl text-white" aria-hidden="true">♥</span> Dibuat untuk hari yang lebih menyenangkan.</div>
+                </div>
+                <div class="relative mx-auto flex w-full max-w-xl items-center justify-center lg:max-w-none">
+                    <div class="absolute inset-x-8 top-8 bottom-4 rotate-6 rounded-full bg-orange-500 sm:inset-x-10 lg:inset-x-4"></div>
+                    <div class="relative aspect-square w-[88%] overflow-hidden rounded-full border-[10px] border-amber-100 shadow-2xl sm:w-[82%] lg:w-[92%]">
+                        <img class="h-full w-full object-cover" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1100&q=85" alt="Semangkuk makanan segar penuh warna" fetchpriority="high">
+                    </div>
+                    <div class="font-display absolute top-5 right-0 flex h-24 w-24 rotate-12 flex-col items-center justify-center rounded-full bg-lime-300 text-center text-sm font-bold leading-tight shadow-lg sm:top-10 sm:h-32 sm:w-32 sm:text-lg lg:right-0">fresh<br>and fun! <span aria-hidden="true">✳</span></div>
+                    <div class="absolute bottom-3 left-0 -rotate-6 rounded-2xl bg-white px-5 py-3 text-xs font-extrabold shadow-xl sm:bottom-8 sm:text-sm">ENAKNYA BIKIN BALIK LAGI <span aria-hidden="true">↗</span></div>
+                </div>
             </div>
-            <div class="group relative min-h-[520px] overflow-hidden after:absolute after:inset-0 after:bg-[linear-gradient(90deg,color-mix(in_srgb,var(--color-c4-950)_6%,transparent),transparent_30%)] after:content-[''] max-[760px]:h-[62vw] max-[760px]:min-h-[410px] max-[390px]:min-h-[330px]">
-                <img class="h-full w-full object-cover saturate-[.8] transition-transform duration-[800ms] group-hover:scale-[1.035]" src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1400&q=85" alt="Kopi segar disajikan di atas meja" fetchpriority="high">
-                <div class="absolute top-[9%] right-[8%] z-1 flex h-[155px] w-[155px] rotate-12 flex-col items-center justify-center rounded-full bg-c2-200 text-center text-[9px] font-bold tracking-[.1em] shadow-[0_8px_18px] shadow-c4-950/15 max-[1100px]:h-[125px] max-[1100px]:w-[125px] max-[760px]:top-[8%] max-[760px]:right-[7%]" aria-label="Kopi untuk setiap hari"><span>BREWED FOR</span><strong class="font-display my-[7px] text-[22px] leading-[1.05] tracking-[-.06em] max-[1100px]:text-lg">the everyday</strong><span>GOOD MOMENTS ✳</span></div>
-                <span class="absolute right-[5%] bottom-[5%] z-1 text-[10px] font-bold tracking-[.13em] text-white">01 / THE GOOD STUFF</span>
-            </div>
+            <span class="font-display absolute -bottom-9 -left-5 hidden text-9xl text-orange-500/40 lg:block" aria-hidden="true">✳</span>
         </section>
 
-        <div class="flex h-[62px] items-center overflow-hidden bg-c4-900 text-c5-100 max-[760px]:h-[47px]" aria-label="Nilai Petuloo"><div class="w-max shrink-0 animate-[ticker-scroll_30s_linear_infinite] whitespace-nowrap font-display text-[15px] font-bold tracking-[.12em] max-[760px]:text-[10px] [&_span]:mx-9 [&_span]:text-c3-400 max-[760px]:[&_span]:mx-6" aria-hidden="true">FRESHLY ROASTED <span>✳</span> MADE TO SLOW DOWN <span>✳</span> GOOD COFFEE, GOOD ENERGY <span>✳</span> FRESHLY ROASTED <span>✳</span> MADE TO SLOW DOWN <span>✳</span> GOOD COFFEE, GOOD ENERGY <span>✳</span></div></div>
+        <div class="overflow-hidden bg-stone-900 py-4 text-center text-sm font-bold tracking-widest text-amber-100" aria-label="Petuloo, makanan enak dan hari menyenangkan">
+            <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-6 gap-y-2 px-5 sm:justify-between"><span>GOOD FOOD</span><span class="text-orange-400" aria-hidden="true">✳</span><span>GOOD MOOD</span><span class="text-orange-400" aria-hidden="true">✳</span><span>GOOD DAYS</span><span class="text-orange-400" aria-hidden="true">✳</span><span>MADE WITH LOVE</span></div>
+        </div>
 
-        <section id="koleksi" class="mx-auto max-w-[1600px] px-[4.5%] py-[115px] max-[760px]:px-5 max-[760px]:py-[75px]" aria-labelledby="collection-title">
-            <div class="mb-11 flex items-end justify-between gap-10 max-[760px]:mb-7 max-[760px]:block">
-                <div><span class="text-[11px] font-bold tracking-[.18em]">01 / YOUR COFFEE, YOUR WAY</span><h2 id="collection-title" class="font-display mt-[15px] text-[clamp(42px,5vw,76px)] leading-[1.02] font-bold tracking-[-.065em] max-[760px]:text-[clamp(43px,9vw,65px)]">Pilih yang paling <em class="not-italic text-c3-500">kamu.</em></h2></div>
-                <p class="max-w-[285px] pb-[5px] text-[15px] leading-[1.6] max-[760px]:mt-[17px] max-[760px]:max-w-[430px]">Dari pagi yang pelan sampai sore yang panjang, selalu ada kopi yang pas buat setiap cerita.</p>
+        <section id="kategori" class="mx-auto max-w-7xl px-5 py-20 lg:px-10 lg:py-28" aria-labelledby="categories-title">
+            <div class="mb-10 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+                <div><span class="text-sm font-extrabold tracking-widest text-orange-600">01 / PILIH SESUAI MOOD</span><h2 id="categories-title" class="font-display mt-3 text-4xl font-bold leading-tight tracking-tighter sm:text-6xl">Lagi pengin <span class="text-orange-600">apa?</span></h2></div>
+                <p class="max-w-sm text-sm leading-relaxed text-stone-600 sm:text-base">Dari yang bikin kenyang sampai yang bikin segar, temukan teman makan yang pas untuk hari ini.</p>
             </div>
             @if ($categories->isEmpty())
-                <p class="bg-c5-300 p-10 text-[17px] leading-[1.6]">Menu pilihan sedang disiapkan. Kembali lagi sebentar, ya.</p>
+                <div class="rounded-3xl bg-amber-200 p-10 text-center"><p class="font-display text-2xl font-bold">Pilihan seru sedang disiapkan!</p><a href="{{ route('menu.index') }}" class="mt-4 inline-block font-bold underline underline-offset-4">Lihat semua menu ↗</a></div>
             @else
-                <div class="grid grid-cols-3 gap-5 max-[760px]:grid-cols-1 max-[760px]:gap-[30px]">
+                <div class="grid gap-5 md:grid-cols-3">
                     @foreach ($categories as $category)
-                        <a class="group" href="{{ route('menu.index', ['category' => $category->slug]) }}">
-                            <div class="h-[clamp(270px,32vw,470px)] overflow-hidden bg-c5-400 max-[760px]:h-[72vw] max-[760px]:max-h-[500px]">@if ($category->products->first()?->image_path)<img class="h-full w-full object-cover saturate-[.8] transition-transform duration-500 group-hover:scale-[1.055]" loading="lazy" src="{{ asset('storage/'.$category->products->first()->image_path) }}" alt="Menu kategori {{ $category->name }}">@else<span class="grid h-full min-h-[200px] place-items-center text-[85px] text-c3-700" aria-hidden="true">✳</span>@endif</div>
-                            <div class="flex items-center justify-between px-px py-[21px] max-[760px]:px-0 max-[760px]:pt-[17px] max-[760px]:pb-0"><div><span class="text-[10px] font-bold tracking-[.13em]">MENU / {{ strtoupper($category->name) }}</span><h3 class="font-display mt-[7px] mb-1 text-[clamp(25px,2.4vw,36px)] tracking-[-.065em] max-[760px]:text-[32px]">{{ $category->name }}</h3><p class="text-[13px] text-c0-500">Temukan pilihan yang pas untukmu.</p></div><span class="grid h-[43px] w-[43px] place-items-center rounded-full border border-c4-950 text-[21px] transition-colors duration-200 group-hover:bg-c4-950 group-hover:text-white" aria-hidden="true">↗</span></div>
+                        <a href="{{ route('menu.index', ['category' => $category->slug]) }}" @class(['group relative flex min-h-80 flex-col overflow-hidden rounded-3xl p-6 transition-transform hover:-translate-y-2 sm:min-h-96', 'bg-orange-200' => $loop->index % 3 === 0, 'bg-lime-200' => $loop->index % 3 === 1, 'bg-sky-200' => $loop->index % 3 === 2])>
+                            <div class="flex items-start justify-between gap-3"><span class="rounded-full bg-white/80 px-4 py-2 text-xs font-extrabold tracking-wide">MENU / 0{{ $loop->iteration }}</span><span class="flex h-11 w-11 items-center justify-center rounded-full bg-stone-900 text-xl text-white transition-transform group-hover:rotate-45" aria-hidden="true">↗</span></div>
+                            <div class="mx-auto my-4 h-48 w-48 overflow-hidden rounded-full border-8 border-white/60 shadow-lg sm:h-56 sm:w-56">
+                                <img class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy" src="{{ $category->products->first()?->image_path ? asset('storage/'.$category->products->first()->image_path) : ['https://images.unsplash.com/photo-1568909344668-6f14a07b56ae?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=600&q=80'][$loop->index % 3] }}" alt="Pilihan menu {{ $category->name }}">
+                            </div>
+                            <div class="mt-auto"><h3 class="font-display text-3xl font-bold tracking-tight">{{ $category->name }}</h3><p class="mt-1 text-sm font-medium">Temukan rasa favoritmu di sini.</p></div>
                         </a>
                     @endforeach
                 </div>
+                <div class="mt-10 text-center"><a href="{{ route('menu.index') }}" class="inline-flex items-center gap-6 rounded-full border-2 border-stone-900 px-6 py-3 text-sm font-bold transition-colors hover:bg-stone-900 hover:text-white">Lihat semua kategori <span aria-hidden="true">↗</span></a></div>
             @endif
         </section>
 
-        <section id="cerita" class="grid min-h-[670px] grid-cols-2 bg-c4-100 max-[1100px]:min-h-[570px] max-[760px]:grid-cols-1" aria-labelledby="story-title">
-            <div class="relative min-h-[600px] max-[1100px]:min-h-[570px] max-[760px]:h-[75vw] max-[760px]:min-h-[400px]"><img class="absolute inset-0 h-full w-full object-cover saturate-[.7]" loading="lazy" src="https://images.unsplash.com/photo-1493857671505-72967e2e2760?auto=format&fit=crop&w=1400&q=85" alt="Suasana hangat di kedai kopi"><span class="absolute bottom-[6%] left-[8%] text-[11px] font-bold tracking-[.15em] text-white">THE PETULOO WAY / EST. WITH LOVE</span></div>
-            <div class="relative flex flex-col items-start overflow-hidden px-[9%] pt-[clamp(80px,9vw,145px)] pb-20 max-[1100px]:px-[7%] max-[1100px]:pt-20 max-[760px]:min-h-[460px] max-[760px]:px-6 max-[760px]:pt-[70px] max-[760px]:pb-[85px]"><span class="text-[11px] font-bold tracking-[.18em]">02 / A LITTLE ABOUT US</span><h2 id="story-title" class="font-display my-[30px] text-[clamp(42px,5vw,76px)] leading-[1.02] font-bold tracking-[-.065em] max-[760px]:my-6 max-[760px]:text-[clamp(43px,9vw,65px)]">Bukan cuma kopi.<br><em class="not-italic text-c3-600">Ini soal rasa.</em></h2><p class="max-w-[430px] text-base leading-[1.8] max-[760px]:text-[15px]">Kami percaya secangkir kopi yang enak bisa mengubah hari biasa jadi sedikit lebih istimewa. Karena itu, kami memilih biji dengan sepenuh hati dan meraciknya untuk semua momen kecil yang berarti.</p><a href="#cara-kami" class="mt-[35px] border-b border-c4-950 pb-2 text-[13px] font-bold">Kenali cara kami <span class="ml-[50px]" aria-hidden="true">↗</span></a><div class="font-display absolute right-[6%] bottom-[4%] -rotate-12 text-xl leading-none font-bold text-c3-600 max-[760px]:bottom-[5%] max-[760px]:text-base" aria-hidden="true">good things<br>take time. <span class="text-[35px]">✳</span></div></div>
+        <section id="favorit" class="bg-lime-200 py-20 lg:py-28" aria-labelledby="favorites-title">
+            <div class="mx-auto max-w-7xl px-5 lg:px-10">
+                <div class="mb-10 flex flex-col justify-between gap-5 sm:flex-row sm:items-end"><div><span class="text-sm font-extrabold tracking-widest text-orange-700">02 / THE CROWD FAVORITES</span><h2 id="favorites-title" class="font-display mt-3 text-4xl font-bold leading-tight tracking-tighter sm:text-6xl">Yang selalu jadi <span class="text-orange-700">favorit.</span></h2></div><a href="{{ route('menu.index') }}" class="w-fit border-b-2 border-stone-900 pb-1 text-sm font-bold">Lihat semua menu ↗</a></div>
+                @if ($featured->isEmpty())
+                    <div class="rounded-3xl bg-white/70 p-10 text-center"><p class="font-display text-2xl font-bold">Menu favorit segera hadir.</p><a href="{{ route('menu.index') }}" class="mt-4 inline-block font-bold underline underline-offset-4">Jelajahi menu ↗</a></div>
+                @else
+                    <div class="grid gap-6 md:grid-cols-3">
+                        @foreach ($featured as $product)
+                            <a href="{{ route('menu.show', ['product' => $product->slug]) }}" class="group overflow-hidden rounded-3xl bg-amber-50 shadow-sm transition-transform hover:-translate-y-2">
+                                <div class="relative h-64 overflow-hidden bg-amber-200 sm:h-72"><img class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" src="{{ $product->image_path ? asset('storage/'.$product->image_path) : 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=700&q=80' }}" alt="{{ $product->name }}"><span class="absolute top-4 left-4 rounded-full bg-white px-4 py-2 text-xs font-extrabold">{{ $product->is_available ? 'PALING DISUKA ✳' : 'SEDANG HABIS' }}</span></div>
+                                <div class="p-6"><span class="text-xs font-extrabold tracking-widest text-orange-700">{{ strtoupper($product->category->name) }}</span><div class="mt-2 flex items-start justify-between gap-3"><h3 class="font-display text-2xl font-bold tracking-tight">{{ $product->name }}</h3><span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-orange-500 text-xl text-white transition-transform group-hover:rotate-45" aria-hidden="true">↗</span></div><p class="mt-2 text-sm text-stone-600">{{ \Illuminate\Support\Str::limit($product->description, 70) }}</p><p class="mt-4 font-display text-xl font-bold">Rp {{ number_format($product->price, 0, ',', '.') }}</p></div>
+                            </a>
+                        @endforeach
+                    </div>
+                @endif
+            </div>
         </section>
 
-        <section id="pilihan" class="mx-auto max-w-[1600px] px-[4.5%] pt-[120px] pb-[130px] max-[760px]:px-5 max-[760px]:py-[75px]" aria-labelledby="favourites-title">
-            <div class="mb-11 flex items-end justify-between gap-10 max-[760px]:mb-7 max-[760px]:block"><div><span class="text-[11px] font-bold tracking-[.18em]">03 / THE CROWD PLEASERS</span><h2 id="favourites-title" class="font-display mt-[15px] text-[clamp(42px,5vw,76px)] leading-[1.02] font-bold tracking-[-.065em] max-[760px]:text-[clamp(43px,9vw,65px)]">Selalu jadi <em class="not-italic text-c3-500">favorit.</em></h2></div><p class="max-w-[285px] pb-[5px] text-[15px] leading-[1.6] max-[760px]:mt-[17px] max-[760px]:max-w-[430px]">Kenalan sama rasa-rasa yang bikin kami jatuh cinta sama kopi, lagi dan lagi.</p></div>
-            @if ($featured->isEmpty())
-                <p class="bg-c5-300 p-10 text-[17px] leading-[1.6]">Produk favorit akan hadir di sini. <a class="underline" href="{{ route('menu.index') }}">Lihat semua menu ↗</a></p>
-            @else
-                <div class="grid grid-cols-3 gap-5 max-[760px]:grid-cols-1 max-[760px]:gap-[42px]">
-                    @foreach ($featured as $product)
-                        <a class="group" href="{{ route('menu.show', ['product' => $product->slug]) }}"><div @class(['relative h-[clamp(300px,35vw,480px)] overflow-hidden max-[760px]:h-[85vw] max-[760px]:max-h-[540px]', 'bg-c3-300' => $loop->index % 3 === 0, 'bg-c5-500' => $loop->index % 3 === 1, 'bg-c4-100' => $loop->index % 3 === 2])><span class="absolute top-[18px] left-[18px] z-1 bg-c5-100 px-3 py-[9px] text-[10px] font-bold tracking-[.12em]">{{ $product->is_available ? 'FAVORIT' : 'SEDANG HABIS' }}</span>@if ($product->image_path)<img class="h-full w-full object-cover saturate-[.75] transition-transform duration-500 group-hover:scale-105" loading="lazy" src="{{ asset('storage/'.$product->image_path) }}" alt="{{ $product->name }}">@else<span class="grid h-full min-h-[200px] place-items-center text-[85px] text-c3-700" aria-hidden="true">✳</span>@endif</div><div class="flex items-end justify-between pt-[22px]"><div><span class="text-[10px] font-bold tracking-[.13em]">{{ strtoupper($product->category->name) }}</span><h3 class="font-display mt-[7px] text-[clamp(24px,2.25vw,34px)] tracking-[-.065em] max-[760px]:text-[30px]">{{ $product->name }}</h3></div><span class="text-2xl" aria-hidden="true">↗</span></div><p class="mt-2 text-[13px] text-c0-500">Rp {{ number_format($product->price, 0, ',', '.') }} · {{ \Illuminate\Support\Str::limit($product->description, 75) }}</p></a>
-                    @endforeach
-                </div>
-            @endif
+        <section id="tentang" class="grid lg:grid-cols-2" aria-labelledby="about-title">
+            <div class="relative min-h-80 overflow-hidden bg-orange-200 sm:min-h-[500px]"><img class="absolute inset-0 h-full w-full object-cover" loading="lazy" src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=1200&q=85" alt="Suasana hangat menikmati makanan bersama"><span class="absolute bottom-6 left-6 rotate-[-6deg] rounded-full bg-amber-300 px-5 py-3 font-display text-lg font-bold shadow-lg sm:bottom-10 sm:left-10">good times, good bites! ✳</span></div>
+            <div class="flex flex-col items-start justify-center bg-sky-200 px-6 py-20 sm:px-12 lg:px-20 lg:py-28"><span class="text-sm font-extrabold tracking-widest text-orange-700">03 / KENALAN YUK</span><h2 id="about-title" class="font-display mt-5 max-w-xl text-4xl font-bold leading-tight tracking-tighter sm:text-6xl">Bukan cuma soal makan. <span class="text-orange-700">Ini soal momen.</span></h2><p class="mt-7 max-w-lg text-base leading-relaxed">Makanan enak punya cara sederhana untuk bikin hari terasa lebih baik. Petuloo hadir buat nemenin obrolan, jeda sebentar, dan momen-momen kecil yang layak dirayakan.</p><a href="{{ route('menu.index') }}" class="mt-9 inline-flex items-center gap-7 rounded-full bg-stone-900 px-7 py-4 text-sm font-bold text-white transition-colors hover:bg-orange-600">Cari teman makanmu <span aria-hidden="true">↗</span></a></div>
         </section>
 
-        <section id="cara-kami" class="relative overflow-hidden bg-c3-400 px-5 pt-[110px] text-center max-[760px]:pt-[75px]" aria-labelledby="promise-title"><div class="mb-5 text-[84px] leading-none text-c3-100" aria-hidden="true">✳</div><span class="text-[11px] font-bold tracking-[.18em]">04 / MADE WITH INTENTION</span><h2 id="promise-title" class="font-display mx-auto mt-5 mb-[25px] text-[clamp(48px,6vw,92px)] leading-[1.02] font-bold tracking-[-.065em]">Kopi yang baik<br>dimulai dari <em class="not-italic text-c5-50">hal baik.</em></h2><p class="mx-auto max-w-[555px] text-base leading-[1.75]">Dari biji yang dipilih dengan saksama hingga secangkir kopi di tanganmu, kami percaya setiap langkah punya arti. Lebih perhatian pada rasa, pada proses, dan pada hari-hari kecilmu.</p><a href="#newsletter" class="mx-auto mt-[30px] mb-[100px] inline-flex items-center justify-between gap-11 border border-c4-950 px-[21px] py-[17px] text-[13px] font-bold transition-[transform,background,color] duration-200 hover:-translate-y-[3px] hover:bg-c4-950 hover:text-white">Ngobrol dengan kami <span aria-hidden="true">↗</span></a><div class="mx-auto flex max-w-[1600px] justify-between border-t border-c4-950 px-[4%] py-[19px] text-[11px] font-bold tracking-[.16em] max-[390px]:text-[7px]"><span>GOOD BEANS.</span><span>GOOD PEOPLE.</span><span>GOOD DAYS.</span></div></section>
-
-        <section id="newsletter" class="flex items-center justify-between gap-[35px] bg-c5-300 px-[8%] py-[100px] max-[760px]:flex-col max-[760px]:items-start max-[760px]:px-6 max-[760px]:py-[75px]" aria-labelledby="contact-title"><div><span class="text-[11px] font-bold tracking-[.18em]">STAY IN THE LOOP</span><h2 id="contact-title" class="font-display my-3 text-[clamp(42px,5vw,76px)] leading-[1.02] font-bold tracking-[-.065em] max-[760px]:text-[clamp(43px,9vw,65px)]">Let's keep in <em class="not-italic text-c3-500">touch.</em></h2><p class="text-[15px] leading-[1.6]">Ada pertanyaan atau cuma mau ngobrol soal kopi? Kami senang mendengar ceritamu.</p></div><a class="inline-flex items-center justify-between gap-11 bg-c4-950 px-[21px] py-[17px] text-[13px] font-bold whitespace-nowrap text-white transition-[transform,background,color] duration-200 hover:-translate-y-[3px] hover:bg-c4-800" href="mailto:hello@petuloo.com">Say hello <span aria-hidden="true">↗</span></a></section>
+        <section class="relative overflow-hidden bg-orange-500 px-5 py-20 text-center text-white sm:py-28" aria-labelledby="cta-title"><div class="font-display absolute top-0 left-4 text-8xl text-amber-300/60" aria-hidden="true">✳</div><span class="text-sm font-extrabold tracking-widest">SOMETHING DELICIOUS AWAITS</span><h2 id="cta-title" class="font-display mx-auto mt-5 max-w-3xl text-5xl font-bold leading-tight tracking-tighter sm:text-7xl">Hari ini enaknya makan apa?</h2><p class="mx-auto mt-5 max-w-lg text-base leading-relaxed">Apa pun mood kamu, ada pilihan seru yang siap bikin harimu lebih berwarna.</p><a href="{{ route('menu.index') }}" class="mt-9 inline-flex items-center gap-8 rounded-full bg-white px-8 py-4 text-sm font-bold text-stone-900 transition-transform hover:-translate-y-1">Yuk, pilih menunya <span aria-hidden="true">↗</span></a><div class="font-display absolute right-4 bottom-0 text-8xl text-amber-300/60" aria-hidden="true">✳</div></section>
     </main>
 
-    <footer class="bg-c4-900 px-[5%] pt-[65px] pb-[26px] text-c5-100"><div class="mx-auto flex max-w-[1450px] items-center justify-between gap-[35px] max-[760px]:flex-col max-[760px]:items-start"><a href="/" class="font-display text-[clamp(65px,10vw,140px)] leading-none font-bold tracking-[-.1em]" aria-label="Petuloo, kembali ke beranda">petuloo<span class="text-c3-500">.</span></a><div class="flex gap-8 text-[13px] font-semibold max-[760px]:flex-wrap"><a class="hover:text-c3-600" href="{{ route('menu.index') }}">Menu Kami</a><a class="hover:text-c3-600" href="#cerita">Cerita Kami</a><a class="hover:text-c3-600" href="#cara-kami">Cara Kami</a><a class="hover:text-c3-600" href="mailto:hello@petuloo.com">Kontak</a></div></div><div class="mx-auto mt-[70px] flex max-w-[1450px] items-center justify-between gap-[35px] border-t border-c4-600 pt-[21px] text-[11px] tracking-[.06em] max-[760px]:flex-wrap"><span>© {{ date('Y') }} Petuloo. Made for good days.</span><span>GOOD COFFEE, NO BAD DAYS ✳</span><a class="underline underline-offset-4 hover:text-c3-600" href="#hero-title">Kembali ke atas ↑</a></div></footer>
+    <footer class="bg-stone-900 px-5 pt-16 pb-8 text-amber-50 lg:px-10"><div class="mx-auto max-w-7xl"><div class="flex flex-col justify-between gap-10 sm:flex-row sm:items-end"><div><a href="{{ route('home') }}" class="font-display text-6xl font-bold leading-none tracking-tighter sm:text-8xl" aria-label="Petuloo, kembali ke beranda">petuloo<span class="text-orange-400">.</span></a><p class="mt-4 max-w-xs text-sm text-amber-100/80">Makanan enak, momen seru, dan hari yang lebih berwarna.</p></div><div class="flex flex-wrap gap-x-7 gap-y-3 text-sm font-bold"><a class="hover:text-orange-400" href="{{ route('menu.index') }}">Menu</a><a class="hover:text-orange-400" href="#kategori">Kategori</a><a class="hover:text-orange-400" href="#favorit">Favorit</a><a class="hover:text-orange-400" href="mailto:hello@petuloo.com">Kontak</a></div></div><div class="mt-14 flex flex-wrap justify-between gap-4 border-t border-white/20 pt-6 text-xs text-amber-100/70"><span>© {{ date('Y') }} Petuloo. Made for good days.</span><a class="hover:text-white" href="#hero-title">Kembali ke atas ↑</a></div></div></footer>
 </body>
 </html>

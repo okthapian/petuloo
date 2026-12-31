@@ -1,16 +1,23 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title') | Petuloo</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body>
-    <div class="min-h-[34px] bg-c4-900 px-5 py-[9px] text-center text-[10px] font-bold tracking-[.13em] text-white max-[760px]:text-[9px] max-[760px]:leading-[1.4] max-[390px]:text-[8px]">GOOD FOOD. GOOD COFFEE. GOOD DAYS. ✳</div>
-    <header class="relative z-10 bg-c5-200"><nav class="mx-auto grid min-h-[82px] max-w-[1600px] grid-cols-[1fr_auto_1fr] items-center gap-5 px-[4.5%] max-[1100px]:px-[3%] max-[760px]:h-[70px] max-[760px]:min-h-[70px] max-[760px]:grid-cols-[1fr_auto] max-[760px]:px-5" aria-label="Navigasi utama"><a href="{{ route('home') }}" class="font-display col-start-2 text-5xl leading-none font-bold tracking-[-.105em] max-[1100px]:text-[39px] max-[760px]:col-start-1 max-[760px]:text-[40px]">petuloo<span class="text-c3-500">.</span></a><div class="col-start-3 flex justify-self-end gap-[25px] text-[13px] font-bold max-[760px]:col-start-2 max-[760px]:gap-3 max-[760px]:text-[11px]"><a class="hover:text-c3-600" href="{{ route('home') }}">Beranda</a><a class="hover:text-c3-600" href="{{ route('menu.index') }}">Semua Menu ↗</a></div></nav></header>
+<body class="bg-amber-50 text-stone-900">
+    <div class="bg-orange-600 px-4 py-2 text-center text-xs font-bold tracking-wider text-white sm:text-sm">LAGI LAPAR? ADA YANG ENAK DI PETULOO! <span aria-hidden="true">✳</span></div>
+    <header class="relative z-10 bg-amber-50">
+        <nav class="mx-auto flex max-w-7xl items-center justify-between gap-5 px-5 py-5 lg:px-10" aria-label="Navigasi utama">
+            <a href="{{ route('home') }}" class="font-display text-4xl font-bold leading-none tracking-tighter sm:text-5xl" aria-label="Petuloo, kembali ke beranda">petuloo<span class="text-orange-600">.</span></a>
+            <div class="flex items-center gap-5 text-sm font-bold sm:gap-8"><a class="transition-colors hover:text-orange-600" href="{{ route('home') }}">Beranda</a><a class="rounded-full bg-stone-900 px-4 py-3 text-white transition-colors hover:bg-orange-600 sm:px-6" href="{{ route('menu.index') }}">Semua Menu ↗</a></div>
+        </nav>
+    </header>
     <main>@yield('content')</main>
-    <footer class="bg-c4-900 px-[5%] pt-[65px] pb-[26px] text-c5-100"><div class="mx-auto flex max-w-[1450px] items-center justify-between gap-[35px] max-[760px]:flex-col max-[760px]:items-start"><a href="{{ route('home') }}" class="font-display text-[clamp(65px,10vw,140px)] leading-none font-bold tracking-[-.1em]">petuloo<span class="text-c3-500">.</span></a><div class="flex gap-8 text-[13px] font-semibold"><a class="hover:text-c3-600" href="{{ route('menu.index') }}">Menu Kami</a><a class="hover:text-c3-600" href="mailto:hello@petuloo.com">Kontak</a></div></div><div class="mx-auto mt-[70px] flex max-w-[1450px] items-center justify-between gap-[35px] border-t border-c4-600 pt-[21px] text-[11px] tracking-[.06em]"><span>© {{ date('Y') }} Petuloo. Made for good days.</span></div></footer>
+    <footer class="bg-stone-900 px-5 pt-16 pb-8 text-amber-50 lg:px-10"><div class="mx-auto max-w-7xl"><div class="flex flex-col justify-between gap-10 sm:flex-row sm:items-end"><div><a href="{{ route('home') }}" class="font-display text-6xl font-bold leading-none tracking-tighter sm:text-8xl" aria-label="Petuloo, kembali ke beranda">petuloo<span class="text-orange-400">.</span></a><p class="mt-4 max-w-xs text-sm text-amber-100/80">Makanan enak, momen seru, dan hari yang lebih berwarna.</p></div><div class="flex flex-wrap gap-7 text-sm font-bold"><a class="hover:text-orange-400" href="{{ route('menu.index') }}">Menu</a><a class="hover:text-orange-400" href="{{ route('home') }}#kategori">Kategori</a><a class="hover:text-orange-400" href="mailto:hello@petuloo.com">Kontak</a></div></div><div class="mt-14 border-t border-white/20 pt-6 text-xs text-amber-100/70">© {{ date('Y') }} Petuloo. Made for good days.</div></div></footer>
 </body>
 </html>
