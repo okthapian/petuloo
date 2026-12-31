@@ -14,6 +14,7 @@ class MenuController extends Controller
         return view('home', [
             'categories' => Category::whereHas('products', fn ($query) => $query->where('is_active', true))
                 ->with(['products' => fn ($query) => $query->where('is_active', true)->orderBy('sort_order')])
+                ->withMin(['products as starting_price' => fn ($query) => $query->where('is_active', true)], 'price')
                 ->orderBy('sort_order')->take(3)->get(),
             'featured' => Product::with('category')->where('is_active', true)->where('is_featured', true)
                 ->orderBy('sort_order')->take(3)->get(),

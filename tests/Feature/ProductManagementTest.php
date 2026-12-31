@@ -92,6 +92,23 @@ class ProductManagementTest extends TestCase
         $this->get('/')->assertOk()->assertDontSee('Rahasia')->assertSee('Roti');
     }
 
+    public function test_home_category_grid_shows_lowest_active_price_in_rupiah(): void
+    {
+        $category = Category::create(['name' => 'Minuman', 'slug' => 'minuman']);
+        foreach ([25000 => true, 12500 => true, 5000 => false] as $price => $isActive) {
+            Product::create([
+                'category_id' => $category->id,
+                'name' => 'Minuman '.$price,
+                'slug' => 'minuman-'.$price,
+                'description' => 'Pilihan minuman',
+                'price' => $price,
+                'is_active' => $isActive,
+            ]);
+        }
+
+        $this->get('/')->assertOk()->assertSee('Mulai Rp 12.500')->assertDontSee('Rp 5.000');
+    }
+
     public function test_admin_uploads_replaces_and_deletes_product_images(): void
     {
         Storage::fake('public');

@@ -79,7 +79,7 @@
                             <div class="mx-auto my-4 h-48 w-48 overflow-hidden rounded-full border-8 border-white/60 shadow-lg sm:h-56 sm:w-56">
                                 <img class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" loading="lazy" src="{{ $category->products->first()?->image_path ? asset('storage/'.$category->products->first()->image_path) : ['https://images.unsplash.com/photo-1568909344668-6f14a07b56ae?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80', 'https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=600&q=80'][$loop->index % 3] }}" alt="Pilihan menu {{ $category->name }}">
                             </div>
-                            <div class="mt-auto"><h3 class="font-display text-3xl font-bold tracking-tight">{{ $category->name }}</h3><p class="mt-1 text-sm font-medium">Temukan rasa favoritmu di sini.</p></div>
+                            <div class="mt-auto"><h3 class="font-display text-3xl font-bold tracking-tight">{{ $category->name }}</h3><p class="mt-1 text-sm font-medium">Temukan rasa favoritmu di sini.</p><p class="mt-3 font-display text-xl font-bold">Mulai Rp {{ number_format($category->starting_price, 0, ',', '.') }}</p></div>
                         </a>
                     @endforeach
                 </div>
